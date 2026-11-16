@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { blogPosts } from "@/lib/data";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_AREAS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbSchema, CORE_ENTITY } from "@/lib/seo/schema";
 import { pageImages } from "@/lib/images";
@@ -84,8 +84,55 @@ export default function BlogIndexPage() {
         </Container>
       </section>
 
+      <section className="py-12 md:py-16 border-b">
+        <Container>
+          <div className="max-w-3xl space-y-5 text-muted-foreground leading-relaxed">
+            <p>
+              {SITE_NAME} is a licensed and insured cleaning company serving {SITE_AREAS.join(", ")}.
+              This blog hub collects longer-form local guidance—inspection-ready move-outs, humidity-aware
+              home care, and the operational details hosts and managers need before they book a crew.
+            </p>
+            <p>
+              Deltona housing mixes established single-family neighborhoods, rentals, and short-term listings
+              that all face the same Central Florida pattern: pollen at entries, humidity in baths and closets,
+              and kitchens that show wear between infrequent cleans. Our articles start from those conditions
+              instead of generic national checklists.
+            </p>
+            <p>
+              Looking for pricing logic or rental prep first? Pair these posts with our{" "}
+              <Link href="/guides" className="font-semibold text-primary hover:underline">
+                Deltona cleaning guides
+              </Link>
+              —including house cleaning costs, move-in checklists, and Volusia humidity tips. Ready to schedule?{" "}
+              <Link href="/#booking" className="font-semibold text-primary hover:underline">
+                Get an instant quote
+              </Link>{" "}
+              or browse{" "}
+              <Link href="/services/house-cleaning" className="font-semibold text-primary hover:underline">
+                house cleaning
+              </Link>
+              ,{" "}
+              <Link href="/services/move-out-cleaning" className="font-semibold text-primary hover:underline">
+                move-out cleaning
+              </Link>
+              , and{" "}
+              <Link href="/services/airbnb-cleaning" className="font-semibold text-primary hover:underline">
+                Airbnb cleaning
+              </Link>
+              .
+            </p>
+            <p>
+              New articles publish here as we document real Deltona and Volusia workflows—landlord fail zones,
+              photo-proof standards, and vacancy timing. Start with the featured post below, then use the guides
+              hub when you need a broader planning overview.
+            </p>
+          </div>
+        </Container>
+      </section>
+
       <section className="py-16 md:py-24">
         <Container>
+          <h2 className="text-2xl font-bold tracking-tight mb-8">Latest articles</h2>
           <ul className="grid gap-6 max-w-3xl">
             {blogPosts.map((post) => {
               const image =
