@@ -117,7 +117,7 @@ export function buildSiteGraph() {
   };
 
   const professionalService: Record<string, unknown> = {
-    "@type": ["ProfessionalService", "HomeAndConstructionBusiness"],
+    "@type": ["ProfessionalService", "HomeAndConstructionBusiness", "LocalBusiness"],
     "@id": businessId,
     name: SITE_NAME,
     url: SITE_URL,
